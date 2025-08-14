@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { ethers } from "ethers"
-import { Row, Form, Button, Card, ListGroup, Col } from 'react-bootstrap'
+
+import { Row, Form, Button, Card, Col } from 'react-bootstrap'
 import { create as ipfsHttpClient } from 'ipfs-http-client'
 const client = ipfsHttpClient('https://ipfs.infura.io:5001/api/v0')
 
@@ -107,7 +107,7 @@ const App = ({ contract }) => {
             <div className="px-5 container">
                 <Row xs={1} md={2} lg={4} className="g-4 py-5">
                     {nfts.map((nft, idx) => {
-                        if (nft.id === profile.id) return
+                        if (nft.id === profile.id) return null // skip the current profile NFT
                         return (
                             <Col key={idx} className="overflow-hidden">
                                 <Card>
